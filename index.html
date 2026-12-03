@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CASINO 駒込 ｜ 12/4 飲み会のしおり</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--felt:#0d4a2f;--felt2:#0a3423;--gold:#e6c25a;--gold2:#b8902e;--ink:#f4efe0;--sub:#b9c9bd;--red:#d6453a;--card:#fffdf6;--cardink:#1d1d1d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;color:var(--ink);background:var(--felt2);line-height:1.7;-webkit-text-size-adjust:100%}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#17704a 0%,var(--felt) 45%,var(--felt2) 100%)}
+a{color:var(--gold)}
+.wrap{max-width:720px;margin:0 auto}
+.hero{text-align:center;padding:40px 20px 30px;position:relative;overflow:hidden;border-bottom:3px double var(--gold2)}
+.hero:after{content:"♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣";position:absolute;left:-20px;right:-20px;top:8px;font-size:15px;letter-spacing:.6em;color:#ffffff1c;white-space:nowrap;pointer-events:none}
+.hero .kicker{font-size:12px;letter-spacing:.35em;color:var(--gold)}
+.hero h1{margin:6px 0 0;font-size:34px;letter-spacing:.08em;color:var(--gold);text-shadow:0 2px 0 #00000066;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.hero .sub{font-size:14px;margin-top:2px}
+.hero .date{display:inline-block;margin-top:14px;border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:3px 14px;font-size:13px;letter-spacing:.1em}
+.hero .tag{margin-top:14px;font-size:13px;color:var(--sub)}
+nav{position:sticky;top:0;z-index:5;background:#082a1ccc;backdrop-filter:blur(6px);border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;padding:11px 13px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+section{padding:28px 16px 8px;scroll-margin-top:46px}
+h2{font-size:22px;margin:0 0 4px;color:var(--gold);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.05em}
+.h2sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+.playcard{background:var(--card);color:var(--cardink);border-radius:14px;padding:22px 20px 18px;position:relative;box-shadow:0 6px 18px #0007;margin-bottom:16px}
+.playcard .corner{position:absolute;font-weight:800;font-size:18px;line-height:1;text-align:center}
+.playcard .tl{top:10px;left:12px}.playcard .br{bottom:10px;right:12px;transform:rotate(180deg)}
+.red{color:var(--red)}
+.playcard h3{margin:0 0 4px 22px;font-size:20px}
+.playcard .origin{margin:0 0 12px 22px;font-size:12px;color:#777}
+.rules{margin:0 0 6px;padding:0;list-style:none}
+.rules li{padding:8px 4px 8px 34px;border-top:1px dashed #d8d2c0;position:relative;font-size:15px}
+.rules li:before{content:attr(data-s);position:absolute;left:6px;top:7px;font-size:17px}
+.mult{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:0 7px;font-weight:800;font-size:13px;margin-left:4px}
+.jackpot{margin-top:12px;text-align:center;background:linear-gradient(135deg,#2a2a2a,#000);color:var(--gold);border-radius:10px;padding:14px 10px;border:2px solid var(--gold2)}
+.jackpot .big{font-size:40px;font-weight:900;line-height:1.1;letter-spacing:.04em}
+.jackpot .s{font-size:12px;color:#ddd}
+.stamp{position:absolute;top:14px;right:14px;transform:rotate(12deg);border:2px solid var(--red);color:var(--red);font-weight:800;font-size:12px;padding:1px 8px;border-radius:4px}
+.quip{font-size:12px;color:#777;margin:6px 0 0}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #ffffff1a}
+.flow .t{flex:0 0 4.2em;color:var(--gold);font-weight:800}
+.flow .d{font-size:13px;color:var(--sub)}
+.box{background:#00000033;border:1px solid #ffffff22;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.box h3{margin:0 0 6px;font-size:16px}
+.kv{font-size:14px;margin:0;padding:0;list-style:none}
+.kv li{padding:3px 0}
+.kv b{color:var(--sub);font-weight:600;display:inline-block;min-width:4.5em}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns a{font-size:13px;text-decoration:none;border:1px solid var(--gold);border-radius:99px;padding:3px 12px}
+#map{height:280px;border-radius:12px;margin:4px 0 8px;z-index:0;border:2px solid var(--gold2)}
+.pin{color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px;border:2px solid #fff;box-shadow:0 1px 4px #0006;background:#333}
+.dress{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:14px}
+.dress div{background:#00000033;border:1px solid #ffffff22;border-radius:10px;padding:8px 10px}
+.small{font-size:12px;color:var(--sub)}
+footer{padding:26px 16px 44px;text-align:center}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">♠ WELCOME TO ♦</div>
+  <h1>CASINO 駒込</h1>
+  <div class="sub">〜 酒バカラと香港式ハイアンドローの夜 〜</div>
+  <div class="date">2026.12.4 FRI — 12.5 SAT</div>
+  <div class="tag">チップはお酒。払い戻しはありません。</div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#baccarat">🂡 酒バカラ</a><a href="#hilo">🃏 ハイアンドロー</a><a href="#extra">🆕 新台</a><a href="#misc">🍻 その他</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="baccarat">
+  <h2>本日のメインテーブル ①</h2>
+  <p class="h2sub">香港生まれ、日本育ち。</p>
+  <div class="playcard">
+    <div class="corner tl">A<br>♠</div><div class="corner br">A<br>♠</div>
+    <h3>酒バカラ</h3>
+    <div class="origin">MADE IN HONG KONG</div>
+    <ul class="rules">
+      <li data-s="🎩">ひとりがディーラーをやる</li>
+      <li data-s="🍺">お金のかわりに<b>お酒</b>を賭ける</li>
+      <li data-s="🃏">ディーラーは 1 ゲームごとにカードを 1 枚引く</li>
+      <li data-s="🔄"><b>10・絵札</b>が出たらディーラーチェンジ</li>
+    </ul>
+    <p class="quip">ディーラーは選べるが、運命は選べない。</p>
+  </div>
+</section>
+
+<section id="hilo">
+  <h2>本日のメインテーブル ②</h2>
+  <p class="h2sub">上か、下か。それだけで人は潰れる。</p>
+  <div class="playcard">
+    <div class="corner tl red">7<br>♥</div><div class="corner br red">7<br>♥</div>
+    <div class="stamp">危険</div>
+    <h3>香港式ハイアンドロー</h3>
+    <div class="origin">場のカードより、次が高いか低いかを賭ける</div>
+    <ul class="rules">
+      <li data-s="🫗">引く前に、<b>供託</b>にお酒を注いでいく</li>
+      <li data-s="💀">外したら供託のお酒を飲む</li>
+      <li data-s="7️⃣"><b>7</b> は確定負け<span class="mult">×2</span></li>
+      <li data-s="🟰"><b>同じ数字</b>も確定負け<span class="mult">×2</span></li>
+      <li data-s="♥️"><b>同じマーク</b>で負けたら<span class="mult">×2</span></li>
+      <li data-s="🐔"><b>チキン</b>（安パイを選ぶ）で負けたら<span class="mult">×2</span></li>
+      <li data-s="🔁"><b>1・7・13</b> が出たあとは、もう 1 枚引いて場のカードにする</li>
+    </ul>
+    <div class="jackpot">
+      <div class="s">JACKPOT（最悪のパターン）</div>
+      <div class="big">×8</div>
+      <div class="s">チキン × 7（or 同じ数字）× 同じマーク</div>
+    </div>
+    <p class="quip">安パイを選んだ人ほど、深く沈む。</p>
+  </div>
+</section>
+
+<section id="extra">
+  <h2>🆕 新台入荷（試験導入）</h2>
+  <p class="h2sub">まだ誰も遊んでいない。今夜、最初の犠牲者が出る。</p>
+  <div class="playcard">
+    <div class="corner tl">K<br>♣</div><div class="corner br">K<br>♣</div>
+    <h3>ハイアンドロー 連続版</h3>
+    <div class="origin">香港式の拡張ルール・未プレイ</div>
+    <ul class="rules">
+      <li data-s="➡️">当てたら、<b>続けて引く</b>か<b>降りる</b>かを選ぶ</li>
+      <li data-s="🫗">続けている間、毎回供託に注ぎ足す</li>
+      <li data-s="🚪">降りたら次の人へ。供託はそのまま残る</li>
+      <li data-s="💀">外したら、その時点の供託を<b>全部</b>飲む（倍率は香港式と同じ）</li>
+    </ul>
+    <p class="quip">欲を出した人から順に、宿へ運ばれる。</p>
+  </div>
+</section>
+
+<section id="misc">
+  <h2>🍻 その他（読まなくていい）</h2>
+  <p class="h2sub">ゲームの合間に、ごはんと睡眠があります。</p>
+
+  <ul class="flow">
+    <li><span class="t">19:30</span><span>1次会（ここでも配れる）<div class="d">勝どき屋 駒込店</div></span></li>
+    <li><span class="t">〜</span><span>2次会は流れで<div class="d">宿でカジノ再開、またはカラオケ</div></span></li>
+    <li><span class="t">🏠</span><span>宿へ<div class="d">1次会の店から徒歩約3分</div></span></li>
+    <li><span class="t">12/5</span><span>生き残った人から解散<div class="d">早出の人あり。チェックアウトは予約した人に確認</div></span></li>
+  </ul>
+
+  <div style="height:14px"></div>
+  <div class="box">
+    <h3>🍻 1次会：勝どき屋 駒込店（19:30〜）</h3>
+    <ul class="kv">
+      <li><b>場所</b>東京都北区中里2-1-1・JR 駒込駅 徒歩1分</li>
+      <li><b>営業</b>24:00まで（L.O. 23:00、ドリンク L.O. 23:30）</li>
+      <li><b>電話</b><a href="tel:0342414591">03-4241-4591</a></li>
+    </ul>
+    <div class="btns"><a href="https://gddw508.gorp.jp" target="_blank" rel="noopener">お店のページ</a></div>
+  </div>
+  <div class="box">
+    <h3>🏠 宿：東京都豊島区駒込1-27-1 2F</h3>
+    <ul class="kv"><li>1次会の店から徒歩約3分（約200m）</li></ul>
+    <div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=35.736479,139.749596" target="_blank" rel="noopener">Google マップ</a></div>
+  </div>
+  <div class="box">
+    <h3>🎤 カジノに飽きたら</h3>
+    <ul class="kv">
+      <li><a href="https://www.utahiro.com/shops/st_komagome/46" target="_blank" rel="noopener">歌広場 駒込店</a>：11:00〜翌5:00・駅徒歩1分</li>
+      <li><a href="https://karaokeclub.jp/shop/%e3%82%ab%e3%83%a9%e3%82%aa%e3%82%b1%ef%bd%83%ef%bd%8c%ef%bd%95%ef%bd%82-%ef%bd%84%ef%bd%81%ef%bd%8d%e9%a7%92%e8%be%bc%e5%ba%97/" target="_blank" rel="noopener">カラオケCLUB DAM 駒込店</a>：10:00〜翌5:00・東口徒歩1分</li>
+    </ul>
+  </div>
+  <div id="map"></div>
+  <p class="small">🚉 駒込駅　🍻 1次会　🏠 宿</p>
+
+  <h2 style="margin-top:22px;font-size:18px">🎒 ドレスコード</h2>
+  <div class="dress">
+    <div>🃏 トランプ（最重要）</div><div>🫀 丈夫な肝臓</div>
+    <div>🪥 着替え・歯ブラシ</div><div>🔌 充電器</div>
+    <div>💊 ウコン</div><div>💧 チェイサー</div>
+  </div>
+</section>
+</main>
+
+<footer class="small">CASINO 駒込 は当日限りの営業です。店の情報は 2026/12/3 に公式ページで確認。</footer>
+
+<script>
+const m=L.map('map',{scrollWheelZoom:false}).setView([35.7370,139.7484],17);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
+const ic=t=>L.divIcon({className:'',html:`<div class="pin">${t}</div>`,iconSize:[28,28],iconAnchor:[14,14]});
+[[35.7365848,139.7472412,'🚉','JR 駒込駅'],[35.7376852,139.7490968,'🍻','1次会 勝どき屋 駒込店（19:30〜）'],[35.736479,139.749596,'🏠','宿']]
+ .forEach(([a,b,t,n])=>L.marker([a,b],{icon:ic(t)}).addTo(m).bindPopup(n));
+</script>
+</body>
+</html>
